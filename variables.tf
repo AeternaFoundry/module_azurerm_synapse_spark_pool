@@ -66,6 +66,30 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synapse_spark_pools : (
+        can(regex("^[a-zA-Z][a-zA-Z\\d]{0,14}$", v.name))
+      )
+    ])
+    error_message = "can contain only letters or numbers, must start with a letter, and be between 1 and 15 characters long"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_spark_pools : (
+        contains(["HardwareAcceleratedFPGA", "HardwareAcceleratedGPU", "MemoryOptimized", "None"], v.node_size_family)
+      )
+    ])
+    error_message = "must be one of: HardwareAcceleratedFPGA, HardwareAcceleratedGPU, MemoryOptimized, None"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_spark_pools : (
+        contains(["Large", "Medium", "None", "Small", "XLarge", "XXLarge", "XXXLarge"], v.node_size)
+      )
+    ])
+    error_message = "must be one of: Large, Medium, None, Small, XLarge, XXLarge, XXXLarge"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_spark_pools : (
         v.min_executors == null || (v.min_executors >= 0 && v.min_executors <= 200)
       )
     ])
@@ -143,6 +167,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 8 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
