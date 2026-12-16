@@ -88,7 +88,7 @@ EOT
         contains(["HardwareAcceleratedFPGA", "HardwareAcceleratedGPU", "MemoryOptimized", "None"], v.node_size_family)
       )
     ])
-    error_message = "must be one of: HardwareAcceleratedFPGA, HardwareAcceleratedGPU, MemoryOptimized, None"
+    error_message = "must be one of: \"HardwareAcceleratedFPGA\", \"HardwareAcceleratedGPU\", \"MemoryOptimized\", \"None\""
   }
   validation {
     condition = alltrue([
@@ -96,7 +96,7 @@ EOT
         contains(["Large", "Medium", "None", "Small", "XLarge", "XXLarge", "XXXLarge"], v.node_size)
       )
     ])
-    error_message = "must be one of: Large, Medium, None, Small, XLarge, XXLarge, XXXLarge"
+    error_message = "must be one of: \"Large\", \"Medium\", \"None\", \"Small\", \"XLarge\", \"XXLarge\", \"XXXLarge\""
   }
   validation {
     condition = alltrue([
@@ -168,7 +168,7 @@ EOT
         contains(["3.4", "3.5"], v.spark_version)
       )
     ])
-    error_message = "must be one of: 3.4, 3.5"
+    error_message = "must be one of: \"3.4\", \"3.5\""
   }
   validation {
     condition = alltrue([
